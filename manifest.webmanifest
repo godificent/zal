@@ -1,18 +1,1 @@
-{
-  "name": "Зал Балю",
-  "short_name": "Зал Балю",
-  "lang": "ru",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#0E1113",
-  "theme_color": "#0E1113",
-  "icons": [
-    {
-      "src": "icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
-}
+{"name":"Зал Балю","short_name":"Зал Балю","lang":"ru","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#E9E0CF","theme_color":"#E9E0CF","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
