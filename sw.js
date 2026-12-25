@@ -1,7 +1,7 @@
 /* Зал Балю. Приложение живёт в телефоне: страница и картинки лежат в кэше.
    При выпуске меняй V (страница) и AV (картинки, только если они поменялись). */
-const V='zal-2.0',AV='zal-a-24eab5b7';
-const MARK="VER='2.0'";
+const V='zal-2.1',AV='zal-a-960b2535';
+const MARK="VER='2.1'";
 const CORE=["a/adj_legpress.webp", "a/climb_a.pack", "a/climb_b.pack", "a/find_legpress.webp", "a/legpress.pack", "a/meta.json", "a/pin.webp", "a/stack_sky.webp", "a/wall.webp", "a/wally.webp", "f/com.woff2", "f/nsd.woff2"];          /* без этого приложение не откроется */
 const LEGACY=['zal-1.0'];     /* версии, которые не умеют обновлять себя сами */
 const fresh=async(f,o)=>{const r=await fetch(f,o||{});if(!r.ok)throw new Error(f+' '+r.status);return r;};
