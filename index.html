@@ -102,6 +102,19 @@ h1.m{font-size:46px}h1.xl{font-size:112px;line-height:.78;letter-spacing:-.02em;
 .gear i,.gear i::before,.gear i::after{width:4.5px;height:4.5px;border-radius:50%;background:currentColor;display:block;content:"";position:relative}
 .gear i::before{position:absolute;left:-9px}.gear i::after{position:absolute;left:9px}
 
+/* two quiet buttons under the words */
+.pills{display:flex;gap:8px;margin:4px 0 2px;flex-wrap:wrap}
+.pills button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid color-mix(in srgb,var(--ink) 38%,transparent);font-weight:700;font-size:16px}
+.pills button:active{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+/* the details: numbers on the picture and the same numbers below */
+.det .txt p{display:none}.det h1{font-size:40px}
+ol{list-style:none;padding:0;margin:10px 0 4px;counter-reset:n;display:grid;gap:8px;font-size:16.5px;line-height:1.25}
+ol li{counter-increment:n;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;text-wrap:pretty}
+ol li::before{content:counter(n);width:26px;height:26px;margin-top:-2px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1}
+.dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#FFB90E;color:#2A1A00;display:grid;place-items:center;font-weight:800;font-size:16px;line-height:1;box-shadow:0 0 0 3px #fff,0 3px 8px #0005}
+.arr{position:absolute;left:14px;top:-62px;width:38px;height:57px;stroke:#FFB700;stroke-width:8;filter:drop-shadow(0 2px 2px #0004);animation:lift 1.3s ease-in-out infinite}
+@keyframes lift{50%{transform:translateY(-9px)}}
+.row.alt{font-size:32px}.row.alt small{display:block;font:550 15.5px/1.25 Body;opacity:.75;margin-top:4px}
 /* a question: words first, then the answers */
 .ask .txt{order:-1;padding-top:calc(var(--st) + 64px);min-height:0}
 .ask.nok{padding-bottom:calc(var(--low) + 14px)}
@@ -129,7 +142,7 @@ h1.m{font-size:46px}h1.xl{font-size:112px;line-height:.78;letter-spacing:-.02em;
 #toast.on{opacity:1;transform:none}
 @media (max-height:700px){:root{--k:100px}h1{font-size:46px}h1.m{font-size:40px}h1.xl{font-size:86px}.txt{min-height:96px}.txt p{font-size:17px;margin-top:6px}.row{font-size:32px;min-height:50px;padding:7px 0}}
 @media (min-height:840px){:root{--k:120px}}
-@media (prefers-reduced-motion:reduce){.scr.in{animation:none}.mark::after,.mark::before,.stk .pin::after{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.scr.in{animation:none}.arr,.mark::after,.mark::before,.stk .pin::after{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -171,6 +184,29 @@ const EX={
  calfstretch:{name:'Икры у стены',cues:['Руки в стену','Задняя пятка на полу','Подайся вперёд'],feel:'Икра задней ноги',side:1,up:2.0,down:2.0},
  breath:{name:'Дыхание',cues:['Стопы на стене','Вдох носом на четыре','Выдох ртом на шесть'],feel:'Живот поднимается',hold:1,up:4.0,down:6.0}
 };
+/* подробно: точки на картинке (доли ширины и высоты) и что с ними делать */
+const POSE={
+ legpress:[[.31,.50,'Стопы посередине плиты, на ширине плеч. Носки чуть наружу, пятки не отрывай'],[.53,.43,'Колени смотрят туда же, куда носки, внутрь не падают'],[.68,.55,'Таз и спина прижаты к креслу, руки на ручках']],
+ latpull:[[.57,.34,'Руки чуть шире плеч, ладони от себя'],[.50,.69,'Бёдра плотно под валиками'],[.39,.95,'Стопы всей подошвой на полу, под коленями']],
+ legcurl:[[.50,.55,'Колено напротив яркой точки сбоку'],[.26,.60,'Нижний валик чуть выше пяток, под щиколотками'],[.74,.42,'Спина прижата, верхний валик держит бёдра']],
+ seatrow:[[.31,.60,'Стопы всей подошвой на площадках, на ширине таза'],[.55,.53,'Колени чуть согнуты и такими остаются'],[.77,.42,'Спина прямая, плечи вниз, не качайся назад']],
+ curl:[[.34,.81,'Стопы на полу, на ширине таза'],[.64,.35,'Спина прижата к спинке'],[.62,.62,'Ладони вперёд, локти у рёбер']],
+ goblet:[[.47,.83,'Стопы чуть шире плеч, носки немного наружу, пятки на полу'],[.45,.60,'Колени туда же, куда носки'],[.37,.34,'Гантель держи двумя руками у груди']],
+ dbrow:[[.75,.50,'Колено и ладонь на скамье'],[.69,.72,'Другая стопа на полу, чуть в стороне'],[.50,.35,'Спина ровная, как стол, смотри в пол']],
+ hammer:[[.33,.82,'Стопы на полу, на ширине таза'],[.65,.36,'Спина прижата к спинке'],[.61,.62,'Ладони смотрят друг на друга, локти у рёбер']],
+ glute:[[.28,.65,'Стопы на ширине таза, пятки под коленями'],[.39,.36,'Колени не разводи и не своди'],[.66,.55,'Плечи и голова лежат, шея расслаблена']]
+};
+/* как подогнать: по шагам, и что делать, если рычажка нет */
+const SETUP={
+ legpress:{s:['Рычажок обычно сбоку под сиденьем. Может быть не жёлтый','Потяни вверх и держи. Не идёт, попробуй на себя','Подвинь сиденье: колени под прямым углом. Отпусти до щелчка'],arrow:1,no:'Поищи круглую ручку под сиденьем, её вытягивают. Бывает, что двигается не сиденье, а спинка. Если ничего нет, поставь стопы чуть выше по плите, чтобы колени не упирались в живот'},
+ latpull:{s:['Найди ручку рядом с валиками','Вытяни её на себя и держи, двигай валики','Плотно прижали бёдра? Отпусти до щелчка'],no:'Посмотри с другой стороны стойки. Если валики не двигаются, крепче поставь стопы и возьми вес полегче'},
+ legcurl:{s:['Рычажок сбоку или сзади у спинки','Потяни, держи и двигай спинку: колено напротив яркой точки','Отпусти до щелчка'],no:'Поищи круглую ручку за спинкой, её вытягивают. Если спинка не двигается, сядь так, чтобы колено было напротив оси, вокруг которой ходит валик'},
+ seatrow:{s:['Здесь рычажка нет, двигаешься ты сама','Поставь стопы на площадки, возьми ручку','Отсядь назад: руки прямые, колени чуть согнуты']},
+ curl:{s:['Встань за скамьёй и придержи спинку рукой','Вытяни штырёк сзади, подними спинку почти прямо','Отпусти штырёк. Пошатай спинку: держится?'],no:'Если скамья не складывается, делай стоя: стопы на ширине таза, корпус не качай'}
+};
+SETUP.hammer=SETUP.curl;
+/* тренажёра нет: что предложить вместо него */
+const INST={legpress:['goblet','glute'],latpull:['seatrow','dbrow'],legcurl:['glute','goblet'],seatrow:['latpull','dbrow'],curl:['seatrow','latpull']};
 const GYM=['legpress','latpull','legcurl','seatrow','curl'];
 /* первый поход: три тренажёра, 20-25 минут */
 const FIRST=['legpress','latpull','curl'];
@@ -184,7 +220,7 @@ const HOME={
 'use strict';
 /* Зал Балю 2.0. Всё хранится только в этом телефоне. */
 (function(){
-const VER='2.1',LS='zal-v1',DEV={off:0,speed:1};
+const VER='2.2',LS='zal-v1',DEV={off:0,speed:1};
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const el=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild;};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -228,17 +264,20 @@ const allL=()=>Object.values(S.workouts).map(w=>({d:w.date,t:w.start||0,w})).con
 const mem=ex=>S.mem[ex]||(S.mem[ex]={});
 
 /* ---------- weights ---------- */
-const PATS=[5,7,10,1],NP=12,pat=ex=>mem(ex).pat||5,stepOf=ex=>EX[ex].db?1:pat(ex);
+const PATS=[5,7,10,1],NP=12,NPX=30,pat=ex=>mem(ex).pat||5,stepOf=ex=>EX[ex].db?1:pat(ex);
 const kg=(ex,w)=>!EX[ex].w0?'без веса':!EX[ex].db&&pat(ex)===1?'плитка '+w:w+' кг';
 function start(ex){const e=EX[ex],p=pat(ex);if(!e.w0)return 0;if(e.db)return e.w0;return p===1?2:Math.max(1,Math.floor(e.w0/p))*p;}
+const DL=[1,2,3,4,5,6,7,8,9,10,12,14,16,18,20,22,24];
+/* the next real weight up or down */
+function nx(ex,w,d){if(EX[ex].db){const o=d>0?DL.find(x=>x>w):DL.filter(x=>x<w).pop();return o||w;}const s=pat(ex);return Math.max(s,Math.min(NPX*s,w+d*s));}
 function hist(ex){const o=[];gymL().forEach(w=>w.items.forEach(i=>{if(i.ex===ex)o.push({d:w.date,w:topW(i.sets),feel:i.feel});}));return o;}
 function suggest(ex){
   const h=hist(ex),l=h[h.length-1],p=h[h.length-2],s=stepOf(ex);if(!EX[ex].w0)return {w:0,why:''};
   if(!l||(!EX[ex].db&&l.w%pat(ex)))return {w:start(ex),why:'Первый раз берём лёгкий вес.'};
-  const lo=EX[ex].db?1:s,gap=dd(l.d,today());
-  if(gap>20)return {w:Math.max(lo,l.w-s),why:'Начнём чуть легче.'};
-  if(l.feel==='easy'||(l.feel!=='hard'&&p&&p.w===l.w))return {w:EX[ex].db?l.w+1:Math.min(NP*s,l.w+s),why:'В прошлый раз было '+l.w+', сегодня чуть больше.'};
-  if(l.feel==='hard'&&p&&p.w===l.w&&p.feel==='hard')return {w:Math.max(lo,l.w-s),why:'Дважды было тяжело, берём легче.'};
+  const gap=dd(l.d,today());
+  if(gap>20)return {w:nx(ex,l.w,-1),why:'Начнём чуть легче.'};
+  if(l.feel==='easy'||(l.feel!=='hard'&&p&&p.w===l.w))return {w:nx(ex,l.w,1),why:'В прошлый раз было '+l.w+', сегодня чуть больше.'};
+  if(l.feel==='hard'&&p&&p.w===l.w&&p.feel==='hard')return {w:nx(ex,l.w,-1),why:'Дважды было тяжело, берём легче.'};
   return {w:l.w,why:'Как в прошлый раз.'};
 }
 
@@ -285,6 +324,8 @@ function show(c){
   const o=cur,[bg,ink]=WORLD[c.world],s=el('<section class="scr"><div class="stage"></div><div class="txt"><h1></h1><p></p></div></section>');
   s.style.setProperty('--bg',bg);s.style.setProperty('--ink',ink);if(c.cls)s.className+=' '+c.cls;
   const h=$('h1',s),p=$('p',s);h.innerHTML=c.h||'';if(c.hc)h.className=c.hc;p.innerHTML=c.p||'';c.setP=t=>{p.innerHTML=t;};c.setH=t=>{h.innerHTML=t;};
+  if(c.list)h.insertAdjacentHTML('afterend','<ol>'+c.list.map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>');
+  if(c.pills){const d=el('<div class="pills"></div>');c.pills.filter(Boolean).forEach(x=>{const b=el(`<button>${esc(x.t)}</button>`);b.onclick=()=>{Snd.arm();Snd.tick();x.fn();};d.append(b);});$('.txt',s).append(d);}
   if(c.at)s.prepend(el(`<div class="at">${esc(c.at)}</div>`));
   $('#scenes').append(s);c.el=s;const st=$('.stage',s);if(c.stc)st.className+=' '+c.stc;cur=c;
   clearTimer();c.kill=[];if(c.stage)c.stage(st,c);
@@ -314,7 +355,7 @@ const tempo=ex=>{const e=EX[ex];return {up:e.up||1.3,hold:e.hold?1.2:.35,down:e.
 const exPic=(ex,plate)=>(st,c)=>{if(META['find_'+ex])picStage('find_'+ex,{mark:false})(st,c);else seqStage(ex,{})(st,c);if(plate)st.append(el(`<div class="tag">${esc(plate)}</div>`));};
 /* ---------- workout ---------- */
 const A=()=>S.active,SETS=2,REST=75;
-const slotEx=s=>(S.gone[s]||S.avoid[s])&&EX[s].alt?EX[s].alt:s;
+function slotEx(s){const g=S.gone[s];return [EX[g]?g:s,EX[s].alt].concat(INST[s]||[]).find(x=>EX[x]&&!S.avoid[x]&&!S.gone[x])||s;}
 function plan(){
   const g=gymL(),n=g.length,l=g[n-1],fresh=n<3||(l&&dd(l.date,today())>20);
   const a=fresh||n%2?['legpress','latpull','curl']:['legcurl','seatrow','curl'],b=GYM.filter(x=>!a.includes(x)),seen=new Set(),u=x=>x.map(s=>({slot:s,ex:slotEx(s)})).filter(i=>!seen.has(i.ex)&&seen.add(i.ex));
@@ -328,65 +369,80 @@ function begin(reh){
 function to(step){const a=A();a.step=step;a.at=now();if(!a.reh)save();go();}
 const at=()=>{const a=A();return a.reh?'Проба, ничего не сохраняю':(a.done+1)+' из '+a.total;};
 const it=()=>{const a=A();return a.items[a.ex]||(a.items[a.ex]={ex:a.ex,slot:a.slot,w:suggest(a.ex).w,sets:[],feel:null});};
-function go(){({warm,warming,find,ready,weight,adjust,move,rest,enough}[A().step]||find)();}
+function go(){({warm,warming,find,ready,weight,adjust,move,rest,enough,how,absent}[A().step]||find)();}
 
 function warm(){const a=A(),w='teal';show({world:w,h:'Пять минут',p:'Велотренажёр или дорожка. Спокойно, без бега',stage:bike,knob:{t:'Поехали',fn(){a.warmEnd=now()+300e3;to('warming');}},r:{t:'Уже размялась',fn(){to('find');}}});}
 function warming(){const a=A(),w='teal';show({world:w,h:mmss((a.warmEnd-now())/1000),hc:'xl',p:'Дыши ровно, говорить можешь',stage:bike,knob:{t:'Готова',fn(){to('find');}},time:{end:a.warmEnd,total:300,show(l){cur.setH(mmss(l));},done(){Snd.end();to('find');}}});}
 function bike(st,c){if(META.bike)seqStage('bike',{loop:true,play:{up:1.25,hold:0,down:0,rest:0}})(st,c);}
 
+/* where to go next: fit the machine, show the pose the first time, move */
+const posed=()=>POSE[A().ex]&&(A().reh||!(mem(A().ex).seen))?'how':'move';
+const fitted=()=>SETUP[A().ex]&&!mem(A().ex).noadj?'adjust':posed();
+function back(){const a=A(),b=a.back;a.back=null;to(b);}
+function other_w(){const a=A();a.back=a.step;to('weight');}
+function how_(){const a=A();a.back=a.step;to('how');}
+function how(){const a=A(),e=EX[a.ex],P=POSE[a.ex],wide=a.ex==='glute';
+  show({world:WOF[a.ex],cls:'det',at:at(),h:'Как встать',list:P.map(x=>x[2]),stage(st,c){seqStage(a.ex,{wide})(st,c);const p=$('.pic',st);P.forEach((x,i)=>p.append(el(`<b class="dot" style="left:${x[0]*100}%;top:${x[1]*100}%">${i+1}</b>`)));},knob:{t:'Понятно',fn(){a.back?back():to('move');}},l:SETUP[a.ex]&&a.back?{t:'Настройка',fn(){to('adjust');}}:null});
+  cur.setH(/curl|hammer|leg|lat|seat/.test(a.ex)?'Как сесть':a.ex==='glute'?'Как лечь':'Как встать');}
+
 function find(){const a=A(),e=EX[a.ex];if(!a.reh&&(mem(a.ex).seen||0)>=2)return ready();
-  show({world:WOF[a.ex],at:at(),h:e.name,p:e.find,stage:exPic(a.ex,e.plate),knob:{t:'Нашла',fn(){to(e.w0?'weight':'move');}},l:a.reh?null:{t:'Занято',fn:busy},r:a.reh?null:{t:'Такого нет',fn:absent}});}
+  show({world:WOF[a.ex],at:at(),h:e.name,p:e.find,stage:exPic(a.ex,e.plate),knob:{t:'Нашла',fn(){to(e.w0?'weight':posed());}},l:a.reh?null:{t:'Занято',fn:busy},r:{t:'Такого нет',fn(){to('absent');}}});}
 function ready(){const a=A(),e=EX[a.ex],m=mem(a.ex),s=it();
-  show({world:WOF[a.ex],at:at(),h:e.name,p:`<b>${esc(cap(kg(a.ex,s.w)))}</b>${m.seat?', сиденье '+m.seat:''}. ${esc(suggest(a.ex).why)}`,stage:exPic(a.ex,e.plate),knob:{t:'Села',fn(){to('move');}},l:{t:'Занято',fn:busy},r:{t:'Показать',fn(){to(e.w0?'weight':'move');}}});}
+  show({world:WOF[a.ex],at:at(),h:e.name,p:`<b>${esc(cap(kg(a.ex,s.w)))}</b>${m.seat?', сиденье '+m.seat:''}. ${s.w===suggest(a.ex).w?esc(suggest(a.ex).why):''}`,pills:[e.w0&&{t:'Другой вес',fn:other_w},{t:'Как правильно',fn:how_}],stage:exPic(a.ex,e.plate),knob:{t:'Села',fn(){to('move');}},l:{t:'Занято',fn:busy},r:{t:'Показать',fn(){to(e.w0?'weight':'move');}}});}
 function busy(){const a=A();if(a.q.length>1){const f=a.q.shift();a.q.splice(1,0,f);a.ex=a.q[0].ex;a.slot=a.q[0].slot;to('find');toast('Вернёмся к нему потом');}
-  else{const alt=EX[a.ex].alt;if(alt&&!a.items[alt]){swap(alt);toast('Тогда '+ALTN[alt]);}else toast('Подожди пару минут, он последний');}}
+  else{const alt=EX[a.ex].alt;if(alt&&!a.items[alt]&&!S.gone[alt]&&!S.avoid[alt]){swap(alt);toast('Тогда '+ALTN[alt]);}else toast('Подожди пару минут, он последний');}}
 function swap(ex){const a=A();delete a.items[a.ex];a.q[0]={slot:a.slot,ex};a.ex=ex;Pack.raw(ex).catch(()=>{});to('find');}
-function absent(){const a=A(),alt=EX[a.ex].alt;if(!alt||a.items[alt]||a.q.some(i=>i.ex===alt)){toast('Тогда пропускаем');nextUp();return;}S.gone[a.slot]=1;save();swap(alt);toast('Запомнила. Вместо него '+ALTN[alt]);}
+function absent(){const a=A(),L=(INST[a.slot]||[]).concat(EX[a.ex].alt||[]).filter((x,i,l)=>l.indexOf(x)===i&&x!==a.ex&&!S.gone[x]&&!S.avoid[x]&&!a.items[x]&&!a.q.some(i=>i.ex===x)&&!(EX[a.ex].db&&EX[x].db));
+  const was=a.ex,pick=x=>{if(!a.reh){if(was===a.slot||EX[was])S.gone[was]=1;S.gone[a.slot]=x;save();}a.more=a.more.filter(i=>i.ex!==x);swap(x);if(!a.reh)toast('Запомнила, в следующий раз сразу так');};
+  show({world:WOF[a.ex],cls:'ask',nowipe:1,h:'Что есть вместо?',hc:'m',p:'Нагрузка похожая',stage(st){const R=el('<div class="rows"></div>');L.forEach(x=>{const b=el(`<button class="row alt"><span>${esc(EX[x].name)}<small>${esc(EX[x].find)}</small></span></button>`);b.onclick=()=>{Snd.arm();Snd.tok();pick(x);};R.append(b);});
+    if(!a.reh){const k=el('<button class="row alt"><span>Пропустить<small>Сегодня без него</small></span></button>');k.onclick=()=>{Snd.tok();nextUp();};R.append(k);}st.append(R);},l:{t:'Назад',fn(){to('find');}}});}
 
 /* the pin moves exactly like the real one */
+const HARD='Вес твой, если трудно только последние 2-3 раза.';
 function weight(){const a=A(),e=EX[a.ex],s=it(),g=suggest(a.ex);
   if(e.db)return dumbs();
-  const line=()=>pat(a.ex)===1?'Штырь в эту плитку, до упора. '+g.why:'Штырь в эту плитку, до упора. '+(s.w===g.w?g.why:'');
-  show({world:WOF[a.ex],at:at(),h:cap(kg(a.ex,s.w)),p:esc(line()),stage(st,c){
+  const line=()=>'Штырь в эту плитку, до упора. '+(a.back||s.w!==g.w?HARD:g.why);let off=0;const ud=d=>()=>{s.w=nx(a.ex,s.w,d);cur.redraw();};
+  show({world:WOF[a.ex],at:at(),h:cap(kg(a.ex,s.w)),p:esc(line()),pills:[{t:'Легче',fn:ud(-1)},{t:'Тяжелее',fn:ud(1)}],stage(st,c){
     const M=META.stack,p=()=>pat(a.ex),P=el(`<div class="pic stk" style="--ar:.8">${img('stack_'+WOF[a.ex])}</div>`),ns=[];st.append(P);
     const ph=()=>P.style.setProperty('--ph',P.clientHeight*M.pitch+'px');
     for(let i=0;i<NP;i++){const n=el(`<span class="n" style="top:${(M.top+M.pitch*i)*100}%"></span>`);ns.push(n);P.append(n);}
     const pin=el('<span class="pin"><img src="a/pin.webp" alt="" draggable="false"></span>');P.append(pin);
-    const draw=()=>{const k=Math.round(s.w/p());ns.forEach((n,i)=>{n.textContent=p()*(i+1);n.classList.toggle('on',i===k-1);});pin.style.top=(M.top+M.pitch*(k-1))*100+'%';c.setH(cap(kg(a.ex,s.w)));c.setP(esc(line()));};c.redraw=draw;
+    const draw=()=>{let k=Math.round(s.w/p());if(k<=off)off=k-1;if(k>off+NP)off=k-NP;k-=off;ns.forEach((n,i)=>{n.textContent=p()*(i+1+off);n.classList.toggle('on',i===k-1);});pin.style.top=(M.top+M.pitch*(k-1))*100+'%';c.setH(cap(kg(a.ex,s.w)));c.setP(esc(line()));};c.redraw=draw;
     requestAnimationFrame(()=>{ph();draw();});const ro=window.ResizeObserver?new ResizeObserver(ph):null;ro&&ro.observe(P);c.kill.push(()=>ro&&ro.disconnect());
     const at_=y=>{const r=P.getBoundingClientRect();return Math.max(1,Math.min(NP,Math.round(((y-r.top)/r.height-M.top)/M.pitch)+1));};let dn=false;
-    const mv=ev=>{const k=at_(ev.clientY),w=k*p();if(w!==s.w){s.w=w;P.classList.add('used');Snd.arm();Snd.tick();draw();}};
+    const mv=ev=>{const k=at_(ev.clientY)+off,w=k*p();if(w!==s.w){s.w=w;P.classList.add('used');Snd.arm();Snd.tick();draw();}};
     P.addEventListener('pointerdown',ev=>{dn=true;try{P.setPointerCapture(ev.pointerId);}catch(e){}mv(ev);});P.addEventListener('pointermove',ev=>{if(dn)mv(ev);});['pointerup','pointercancel'].forEach(t=>P.addEventListener(t,()=>{dn=false;}));
-  },knob:{t:'Вставила',fn(){to(e.adj?'adjust':'move');}},r:{t:'Числа другие',fn(){const m=mem(a.ex),o=pat(a.ex),n=PATS[(PATS.indexOf(o)+1)%PATS.length];m.pat=n;s.w=n===1?2:Math.max(1,Math.min(NP,Math.floor((o===1?e.w0:s.w)/n)))*n;if(!a.reh)save();cur.redraw();toast(n===1?'Плитки просто по номерам: 1, 2, 3':'Плитки по '+n+' кг');}}});
+  },knob:{t:'Вставила',fn(){a.back?back():to(fitted());}},r:{t:'Числа другие',fn(){const m=mem(a.ex),o=pat(a.ex),n=PATS[(PATS.indexOf(o)+1)%PATS.length];m.pat=n;off=0;s.w=n===1?2:Math.max(1,Math.min(NP,Math.floor((o===1?e.w0:s.w)/n)))*n;if(!a.reh)save();cur.redraw();toast(n===1?'Плитки просто по номерам: 1, 2, 3':'Плитки по '+n+' кг');}}});
 }
-function dumbs(){const a=A(),e=EX[a.ex],s=it(),g=suggest(a.ex),L=[1,2,3,4,5,6,7,8,9,10,12];
-  show({world:WOF[a.ex],at:at(),h:kg(a.ex,s.w),p:esc((a.ex==='goblet'||a.ex==='dbrow'?'Одна гантель. ':'По одной в каждую руку. ')+g.why),stage(st,c){st.append(el(`<div class="pic" style="--ar:1.5">${img('dumbbells')}</div>`));st.classList.add('wide');
+function dumbs(){const a=A(),e=EX[a.ex],s=it(),g=suggest(a.ex),L=DL;let pick=()=>{};const txt=()=>esc((a.ex==='goblet'||a.ex==='dbrow'?'Одна гантель. ':'По одной в каждую руку. ')+(a.back||s.w!==g.w?HARD:g.why)),ud=d=>()=>pick(nx(a.ex,s.w,d),true);
+  show({world:WOF[a.ex],at:at(),h:kg(a.ex,s.w),p:txt(),pills:[{t:'Легче',fn:ud(-1)},{t:'Тяжелее',fn:ud(1)}],stage(st,c){st.append(el(`<div class="pic" style="--ar:1.5">${img('dumbbells')}</div>`));st.classList.add('wide');
     const D=el('<div class="dbs"></div>');L.forEach(n=>{const b=el(`<button>${n}</button>`);b.onclick=()=>pick(n,true);D.append(b);});st.append(D,el('<i class="dbdot"></i>'));
     const bs=$$('button',D);let lock=true;const mark=n=>{bs.forEach((b,i)=>b.classList.toggle('on',L[i]===n));};
-    const pick=(n,sc)=>{if(n!==s.w){s.w=n;Snd.tick();}mark(n);c.setH(kg(a.ex,n));if(sc)D.scrollTo({left:L.indexOf(n)*88,behavior:'smooth'});};
+    pick=(n,sc)=>{if(n!==s.w){s.w=n;Snd.tick();}mark(n);c.setH(kg(a.ex,n));c.setP(txt());if(sc)D.scrollTo({left:L.indexOf(n)*88,behavior:'smooth'});};
     requestAnimationFrame(()=>{const i=Math.max(0,L.indexOf(s.w));D.scrollLeft=i*88;mark(s.w);setTimeout(()=>{lock=false;},120);});
     D.addEventListener('scroll',()=>{if(lock)return;const n=L[Math.max(0,Math.min(L.length-1,Math.round(D.scrollLeft/88)))];if(n!==s.w)pick(n,false);},{passive:true});
-  },knob:{t:'Взяла',fn(){to(e.adj?'adjust':'move');}}});
+  },knob:{t:'Взяла',fn(){a.back?back():to(fitted());}}});
 }
-function adjust(){const a=A(),e=EX[a.ex],m=mem(a.ex),n='adj_'+a.ex,num=e.db||a.ex==='seatrow'?null:{t:m.seat?'Номер '+m.seat:'Запомнить номер',fn:seat};
-  show({world:WOF[a.ex],at:at(),h:m.seat?ADJ[a.ex]+' '+m.seat:ADJ[a.ex],p:esc(e.adj),stage:META[n]?picStage(n):seqStage(a.ex,{}),knob:{t:'Готово',fn(){to('move');}},r:a.reh?null:num});}
+function adjust(){const a=A(),e=EX[a.ex],m=mem(a.ex),n='adj_'+a.ex,u=SETUP[a.ex],num=e.db||a.ex==='seatrow'?null:{t:m.seat?'Номер '+m.seat:'Запомнить номер',fn:seat},on=()=>{a.back?back():to(posed());};
+  show({world:WOF[a.ex],cls:'det',at:at(),h:m.seat?ADJ[a.ex]+' '+m.seat:ADJ[a.ex],list:u.s,stage(st,c){(META[n]?picStage(n):seqStage(a.ex,{}))(st,c);const k=$('.mark',st);if(u.arrow&&k)k.append(el('<svg class="arr" viewBox="0 0 40 60"><path d="M20 56V10M6 24 20 8l14 16" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'));},
+    knob:{t:'Готово',fn(){delete m.noadj;on();}},l:u.no?{t:'Рычажка нет',fn(){show({world:WOF[a.ex],cls:'ask',nowipe:1,at:at(),h:'Ничего страшного',hc:'m',p:esc(u.no),stage:META[n]?picStage(n,{mark:false}):null,knob:{t:'Поняла',fn(){if(!a.reh)m.noadj=1;on();}},l:{t:'Назад',fn(){adjust();}}});}}:null,r:a.reh?null:num});}
 function seat(){const a=A(),m=mem(a.ex);show({world:WOF[a.ex],cls:'ask',nowipe:1,h:'Какой номер?',hc:'m',p:'Обычно он на трубке у сиденья. В следующий раз подскажу',stage(st){const D=el('<div class="days"></div>');for(let i=1;i<=12;i++){const b=el(`<button>${i}</button>`);b.onclick=()=>{m.seat=i;Snd.tick();save();to('adjust');};D.append(b);}st.append(D);},l:{t:'Без номера',fn(){delete m.seat;save();to('adjust');}}});}
 
 function pins(n,i){return `<span>Подход ${i+1}</span><span class="pins">${Array.from({length:n},(_,k)=>`<i class="${k<i?'on':''}"></i>`).join('')}</span>`;}
 function move(){const a=A(),e=EX[a.ex],s=it();let r=0;const lines=e.side?['Потом столько же другой рукой'].concat(e.cues):e.cues;
-  show({world:WOF[a.ex],at:at(),h:e.reps+' раз',p:esc(a.set?'Второй подход. '+e.cues[0]:e.sit||e.cues[0]),stage:seqStage(a.ex,{play:Object.assign(tempo(a.ex),{on(p,rep){if(p==='up'&&rep>0){cur.setP&&cur===me&&cur.setP(esc(lines[(rep-1)%lines.length]));}}}),back:'find_'+a.ex}),knob:{t:'Сделала',fn:did},l:{html:pins(SETS,a.set),info:1},r:a.reh?null:{t:'Больно',fn:pain}});const me=cur;}
+  show({world:WOF[a.ex],at:at(),h:e.reps+' раз',pills:[e.w0&&{t:kg(a.ex,s.w)+', изменить',fn:other_w},{t:'Как правильно',fn:how_}],p:esc(a.set?'Второй подход. '+e.cues[0]:e.sit||e.cues[0]),stage:seqStage(a.ex,{play:Object.assign(tempo(a.ex),{on(p,rep){if(p==='up'&&rep>0){cur.setP&&cur===me&&cur.setP(esc(lines[(rep-1)%lines.length]));}}}),back:'find_'+a.ex}),knob:{t:'Сделала',fn:did},l:{html:pins(SETS,a.set),info:1},r:a.reh?null:{t:'Больно',fn:pain}});const me=cur;}
 function did(){const a=A(),s=it();s.sets.push({w:s.w,r:EX[a.ex].reps||12});a.set++;
   if(a.set<(a.reh?1:SETS)||a.reh){a.restEnd=now()+(a.reh?12:EX[a.ex].rest||REST)*1000;a.restAll=a.reh?12:EX[a.ex].rest||REST;to('rest');}else nextUp();}
-function rest(){const a=A(),s=it(),e=EX[a.ex],st=stepOf(a.ex),lo=e.db?1:st;
+function rest(){const a=A(),s=it(),e=EX[a.ex],st=stepOf(a.ex);
   const base=()=>a.reh?'Так экран станет отдыхом. В зале он длиннее':'Отдохни. Потом второй подход, '+(e.w0?'те же '+kg(a.ex,s.w).replace('плитка ','плитка '):'без веса');
-  const feel=(f,d)=>{s.feel=f;const w=Math.max(lo,s.w+d);const ch=w!==s.w;s.w=w;save();setQ(ql,null);setQ(qr,null);cur.setP(ch?`<b>Тогда ${esc(kg(a.ex,w))}.</b> ${e.db?'Поменяй гантели':'Переставь штырь на плитку '+(d>0?'ниже':'выше')}`:'Хорошо, вес тот же');};
+  const feel=(f,d)=>{s.feel=f;const w=nx(a.ex,s.w,d<0?-1:1);const ch=w!==s.w;s.w=w;save();setQ(ql,null);setQ(qr,null);cur.setP(ch?`<b>Тогда ${esc(kg(a.ex,w))}.</b> ${e.db?'Поменяй гантели':'Переставь штырь на плитку '+(d>0?'ниже':'выше')}`:'Хорошо, вес тот же');};
   show({world:WOF[a.ex],at:a.reh?at():null,h:mmss((a.restEnd-now())/1000),hc:'xl',p:esc(base()),cls:'resting',stage(x,c){seqStage(a.ex,{back:'find_'+a.ex})(x,c);},knob:{t:a.reh?'Понятно':'Готова',fn:rested},
     l:a.reh||!e.w0||s.feel?null:{t:'Было тяжело',fn(){feel('hard',-st);}},r:a.reh||!e.w0||s.feel?null:{t:'Было легко',fn(){feel('easy',st);}},
     time:{end:a.restEnd,total:a.restAll,show(l){cur.setH(mmss(l));},done(){Snd.end();rested();}}});}
 function rested(){const a=A();if(a.reh)return rehEnd();to('move');}
-function pain(){const a=A(),s=it();S.avoid[a.slot]=today();s.feel='pain';save();show({world:WOF[a.ex],h:'Стоп',p:'Уберу это упражнение, в следующий раз будет другое. Не проходит пару дней, покажись врачу',stage:seqStage(a.ex,{}),knob:{t:'Дальше',fn:nextUp}});}
+function pain(){const a=A(),s=it();S.avoid[a.ex]=today();s.feel='pain';save();show({world:WOF[a.ex],h:'Стоп',p:'Уберу это упражнение, в следующий раз будет другое. Не проходит пару дней, покажись врачу',stage:seqStage(a.ex,{}),knob:{t:'Дальше',fn:nextUp}});}
 function nextUp(){const a=A();const m=mem(a.ex),s=a.items[a.ex];if(s&&s.sets.length){m.seen=(m.seen||0)+1;}else delete a.items[a.ex];
-  a.q.shift();a.done++;a.set=0;
+  a.q.shift();a.done++;a.set=0;a.back=null;
   if(!a.q.length){if(a.more.length&&!a.asked){a.asked=true;return to('enough');}return finish();}
   a.ex=a.q[0].ex;a.slot=a.q[0].slot;to('find');}
 function enough(){const a=A();show({world:'wall',cls:'wall',h:'Хватит на сегодня?',hc:'m',p:'Три тренажёра уже тренировка. Если есть силы, можно ещё два',stage:wall({n:allL().length}),knob:{t:'Хватит',fn:finish},r:{t:'Ещё два',fn(){a.q=a.more;a.more=[];a.total+=a.q.length;a.ex=a.q[0].ex;a.slot=a.q[0].slot;to('find');}}});}
